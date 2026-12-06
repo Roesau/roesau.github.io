@@ -144,21 +144,15 @@ body:has(.hero):before{opacity:.16}
 .kant{width:auto;max-width:60%;object-fit:contain;right:3%;mask-image:linear-gradient(90deg,transparent,black 14%,black 69%,transparent)}
 @media(max-width:800px){.kant{height:69%;max-width:100%;right:0;object-fit:cover;object-position:center 30%;mask-image:linear-gradient(black 70%,transparent)}}
 
-.hero .sky{
-  content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;
-  height:100%;object-fit:cover;object-position:center top;
-  filter:saturate(.62) sepia(.18);opacity:.68;
-  mask-image:linear-gradient(90deg,black 35%,transparent 72%),linear-gradient(black 22%,#0008 68%,transparent);
-  mask-composite:intersect
-}
+
 @media(max-width:800px){
-  .hero .sky{background-size:auto 130%;background-position:47% top}
+  
   .kant{mask-image:linear-gradient(black 70%,transparent),linear-gradient(90deg,black 65%,transparent);mask-composite:intersect}
 }
-.hero .sky{opacity:.94;filter:saturate(.76) sepia(.12);object-position:center 30%;mask-image:linear-gradient(90deg,black 32%,transparent 74%)}
+
 .hero .kant{filter:saturate(.9)}
 @media(min-width:801px){.hero .kant{mask-image:linear-gradient(90deg,transparent,black 19%,black 68%,transparent),linear-gradient(transparent,black 10%,black 80%,transparent);mask-composite:intersect}}
-@media(max-width:800px){.hero .sky{mask-image:linear-gradient(90deg,black,transparent 72%)}}
+@media(max-width:800px){}
 
 body:has(.hero){--paper:#dce4dd;--ink:#182f30;--accent:#295754;--muted:#354f4c;--rule:#8fa39b}
 body.dark:has(.hero){--paper:#162827;--ink:#f1eee0;--accent:#e9cca0;--muted:#d3ded6;--rule:#59716b}
@@ -167,13 +161,13 @@ body:has(.hero){position:relative}
 body:has(.hero):before{position:absolute;inset:max(86svh,540px) auto 0 50%;width:100vw;transform:translateX(-50%);opacity:.19;mask-image:none;filter:saturate(.38)}
 .hero{overflow:hidden}
 body:has(.hero) header{--paper:#172829}
-.hero .sky{mask-image:none;opacity:1;filter:none;object-position:50% 29%}
+
 .hero:before{background:radial-gradient(ellipse 76% 58% at 18% 92%,#081518ad,transparent),linear-gradient(#09191c64,transparent 18%)}
 .motto .source{margin-top:18px;color:#eadab8;font:italic 19px Georgia,serif}
 .motto blockquote{text-wrap:balance}
 @media(max-width:800px){
 body:has(.hero):before{top:max(86svh,660px)}
-.hero .sky{object-position:59% center}
+
 .hero:before{background:linear-gradient(0deg,#081719a8,transparent 64%),linear-gradient(#09191c66,transparent 18%)}
 .motto .source{font-size:17px}
 }
@@ -182,18 +176,24 @@ body,body:has(.hero){--paper:#efe7d7;--ink:#312a24;--accent:#70452d;--muted:#584
 body.dark,body.dark:has(.hero){--paper:#28241f;--ink:#f4ebdb;--accent:#edc797;--muted:#dacbb6;--rule:#766553}
 body:before,body:has(.hero):before{filter:grayscale(.7) sepia(.44)}
 body:has(.hero) header{--paper:#302a24;--accent:#ffe0ae;color:#fff7ea}
-.hero .sky{object-position:50% 62%}
+
 .hero{padding-bottom:22px;background:#302a24}
 .hero:before{background:linear-gradient(#241e18c9,transparent 24%),radial-gradient(ellipse 85% 62% at 20% 100%,#201b16e8,#201b169c 54%,transparent)}
 .motto{max-width:min(58%,760px)}
 .motto blockquote{font-size:clamp(20px,1.72vw,27px);text-shadow:0 1px 4px #241c16}
 .motto .source{margin-top:11px;color:#f5dbaf}
 @media(max-width:800px){
-.hero .sky{object-position:76% center}
+
 .hero{padding-bottom:18px}
 .hero:before{background:linear-gradient(#241e18cc,transparent 24%),linear-gradient(0deg,#201b16eb,#201b16a6 33%,transparent 55%)}
 .motto{max-width:100%}.motto blockquote{font-size:clamp(18px,4.6vw,22px)}
 }
+
+.hero{background-image:url(data:image/jpeg;base64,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);background-size:cover;background-position:50% 62%}
+.hero .sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:0;opacity:0;pointer-events:none}
+.hero:before{z-index:1}
+.hero .motto{z-index:2}
+@media(max-width:800px){.hero{background-position:76% center}.hero .sky{object-position:76% center}}
 </style><!--Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai), with Reserved Font Name '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW'. [ADDITIONAL PERMISSION] The Reserved Font Names '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW' may continue to be used in Modified Versions recompiled from the Original Version, without modifications to the font source code; or in Modified Versions subsetted or converted to other formats (e.g., WOFF/WOFF2) solely for web font delivery, provided such Modified Versions are not made available as installable desktop fonts (e.g., on mainstream platforms like Google Fonts, or third-party non-commercial platforms recognized by the author @lxgw; other web font platforms please contact the author @lxgw for confirmation).
 Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
 
@@ -312,7 +312,7 @@ const portrait = "<img class=\"portrait\" width=\"391\" height=\"511\" alt=\"布
 document.querySelector('#bend').content.querySelector('img').src=getComputedStyle(document.body,'::before').backgroundImage.slice(5,-2)
 
 const hero = `<div class="hero">
-<img fetchpriority="high" class="sky" alt="Rembrandt · The Three Trees" src="art4442655.webp">
+<img fetchpriority="high" class="sky" onload="this.style.opacity=1" onerror="this.onerror=null;this.src='art4442655.webp?retry=1'" alt="Rembrandt · The Three Trees" src="art4442655.webp">
 <div class="motto"><h1>Roseau</h1><blockquote lang="de">Zwei Dinge erfüllen das Gemüt mit immer neuer und zunehmender Bewunderung und Ehrfurcht, je öfter und anhaltender sich das Nachdenken damit beschäftigt: <em>der bestirnte Himmel über mir und das moralische Gesetz in mir.</em></blockquote><div class="source" lang="de">Immanuel Kant</div></div></div>`
 const posts = Array.from(document.querySelectorAll('template[data-title]'))
 const view = document.querySelector('main')
