@@ -214,15 +214,20 @@ article img.concert{display:block;width:100%;height:auto;margin:2em auto}
 .shelf button:last-child{left:auto;right:8px}
 .shelf button[hidden]{display:none}
 @media(max-width:700px){.shelf{--card:84%}.rail>a:only-child{flex-basis:100%}}
-.birds-banner{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(270px,36vw,450px);margin:1em 0 3em;background:#42382c;color:white;text-align:center;padding:1rem}.birds .birds-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.27;z-index:-1;margin:0}.birds .birds-banner h1{color:white;font-size:clamp(27px,4vw,49px);text-wrap:balance;margin:.4em 0}.birds .birds-banner small{color:#fff}.birds blockquote{margin:2em auto;text-align:center;font-style:italic;max-width:34em}.birds-photo{text-align:center;margin:2em auto}.birds-photo img{display:block;max-width:100%;width:auto;max-height:480px;margin:0 auto}.birds [id]{scroll-margin-top:100px}.birds li{margin-bottom:.8em}
+.birds-photo{text-align:center;margin:2em auto}.birds-photo img{display:block;max-width:100%;width:auto;max-height:480px;margin:0 auto}.birds [id]{scroll-margin-top:100px}.birds li{margin-bottom:.8em}
 
 article.birds{width:min(calc(100% - 40px),76vw,1100px);max-width:none;margin:0 auto}
-.birds .birds-banner{width:100vw;height:365px;box-sizing:border-box;margin:0 calc(50% - 50vw) clamp(32px,4vw,64px);background:#ece7da;display:flex;align-items:flex-end;justify-content:center;gap:36px;padding:0 0 57px;text-align:left}
+.birds .birds-banner{position:relative;isolation:isolate;width:100vw;height:auto;margin:0 calc(50% - 50vw) clamp(32px,4vw,64px);background:#ece7da;display:flex;align-items:flex-end;justify-content:center;gap:36px;padding:clamp(32px,4.4vw,56px) 0 57px;text-align:left}
 .birds .birds-banner:after{content:"";position:absolute;bottom:40px;width:min(944px,89vw);border-bottom:1px solid #aea48e}
 .birds .birds-banner img{position:static;width:min(385px,34vw);height:auto;order:2;z-index:auto;mix-blend-mode:multiply;filter:sepia(.13);box-shadow:none;opacity:1}
 .birds-banner>div{width:min(523px,46vw);padding:0 0 4px}
 .birds .birds-banner h1{color:#373127;font-size:37px;line-height:1.45;font-weight:500;margin:0;text-shadow:none}
 .birds-banner h1 span{display:block;color:#6a5e4d;font-size:21px;margin-top:15px}
+body.dark .birds .birds-banner{background:var(--paper)}
+body.dark .birds .birds-banner h1{color:var(--ink)}
+body.dark .birds-banner h1 span{color:var(--muted)}
+body.dark .birds .birds-banner:after{border-color:var(--rule)}
+body.dark .birds .birds-banner img{mix-blend-mode:normal;filter:sepia(.13) brightness(.84)}
 .birds>h2{font-size:1.125rem;line-height:1.6;font-weight:700;margin:2.4em 0 1em}
 .birds>p{font-size:18px;line-height:1.88;margin:1.6em 0}
 .birds blockquote{font:italic 16px/1.75 Georgia,"Songti SC",SimSun,serif;text-align:center;margin:1.5em auto}
