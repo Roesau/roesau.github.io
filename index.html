@@ -415,22 +415,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <p>像这样的小事，反而因为独特而不被外来的叙事侵扰，是我私密的记忆。这次的音乐会也应如是。</p>
 <img class="concert" loading="lazy" width="1706" height="1279" src="night.jpg" alt="夜色中亮着灯的高楼">
 </template>
-<template id="bend" data-title="河湾两侧的天空" data-kind="示例随笔" data-category="随笔" data-tags="风景 绘画">
-<img alt="托马斯·科尔《牛轭湖》">
-<small><a href="https://www.metmuseum.org/art/collection/search/10497">Thomas Cole · The Oxbow · 1836 ↗</a></small>
-<p>从左边看起，先遇到一截断木，再往上看，是一片压得很低的云。顺着山坡往右，目光忽然能走很远，直到河湾对岸那些细小的田垄。</p>
-<p>把画的两半轮流遮住，像是看见了两种天气。再把手移开，才发觉自己站在雨里，望着一片已经放晴的土地。</p>
-</template>
-<template id="lake"  data-title="湖面上的第二座山" data-kind="示例随笔" data-category="随笔" data-tags="自然 观察">
-<p>岸上的山一动不动，水里的那座却在慢慢变矮。风从湖心吹过来，把山尖揉成几道细纹。</p>
-<img src="art4193700.webp" alt="山间湖面倒映着群山，岸边有一座木屋">
-<small>图片来源 · Unsplash</small>
-<p class="summary">走到岸边，低头能看见水底的石子。退后几步，石子消失，山又回来了。</p>
-<p>如果要给这片湖画一张地图，我想在岸边标两个小点。一个写着“看石子”，另一个写着“看山”。</p>
-</template>
 <script>
 const portrait = "<img class=\"portrait\" width=\"391\" height=\"511\" alt=\"布莱兹·帕斯卡肖像\" src=\"art4387137.webp\">"
-document.querySelector('#bend').content.querySelector('img').src=getComputedStyle(document.body,'::before').backgroundImage.slice(5,-2)
 
 const hero = `<div class="hero">
 <img fetchpriority="high" class="sky" onload="this.style.opacity=1" onerror="this.onerror=null;this.src='art4442655.webp?retry=1'" alt="Rembrandt · The Three Trees" src="art4442655.webp">
