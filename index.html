@@ -63,7 +63,7 @@ article,section{margin-top:32px}article p,section p{font-size:18px}small,.source
 .origin{max-width:1040px}
 .origin h1{margin-bottom:42px}
 .spread{display:grid;grid-template-columns:26% 1fr;gap:8%;align-items:start}
-figure{margin:0;position:sticky;top:108px}
+.origin figure{margin:0;position:sticky;top:108px}
 figcaption{text-align:center;font:italic 18px Georgia;margin-top:14px;color:var(--muted)}
 .spread p{white-space:pre-wrap;margin:0 0 2.4em}
 .spread p[lang=fr]{font:20px/1.65 Georgia,serif;color:var(--muted);margin-bottom:1em}
@@ -71,7 +71,7 @@ figcaption{text-align:center;font:italic 18px Georgia;margin-top:14px;color:var(
 @media(max-width:800px){
 .hero .portrait{width:165px;margin:32px auto 12px}
 .spread{display:block}
-figure{position:static;width:170px;margin:0 auto 34px}
+.origin figure{position:static;width:170px;margin:0 auto 34px}
 .origin h1{text-align:center;margin-bottom:26px}
 .spread p[lang=fr]{font-size:18px}
 }
@@ -209,6 +209,8 @@ article img.concert{display:block;width:100%;height:auto;margin:2em auto}
 .rail>a{flex:0 0 var(--card);min-width:0;scroll-snap-align:start}
 .rail .frame{aspect-ratio:16/9;margin:0}
 .rail .frame img{display:block;width:100%;height:100%;object-fit:cover;margin:0}
+.rail a[href="#pale-view-of-hills"] .frame{background:color-mix(in srgb,var(--paper) 90%,var(--ink))}
+.rail a[href="#pale-view-of-hills"] .frame img{object-fit:contain}
 .rail h3{font-size:clamp(19px,1.6vw,26px);line-height:1.45;margin:12px 0 2px}
 .shelf button{position:absolute;top:0;margin-top:calc(var(--card) * .28125);transform:translateY(-50%);left:8px;border:1px solid var(--rule);border-radius:50%;background:var(--paper);color:var(--ink);width:44px;height:44px;padding:0;font:22px Georgia;cursor:pointer}
 .shelf button:last-child{left:auto;right:8px}
@@ -434,7 +436,12 @@ const portrait = "<img class=\"portrait\" width=\"391\" height=\"511\" alt=\"布
 const hero = `<div class="hero">
 <img fetchpriority="high" class="sky" onload="this.style.opacity=1" onerror="this.onerror=null;this.src='art4442655.webp?retry=1'" alt="Rembrandt · The Three Trees" src="art4442655.webp">
 <div class="motto"><h1>Roseau</h1><blockquote lang="de">Zwei Dinge erfüllen das Gemüt mit immer neuer und zunehmender Bewunderung und Ehrfurcht, je öfter und anhaltender sich das Nachdenken damit beschäftigt: <em>der bestirnte Himmel über mir und das moralische Gesetz in mir.</em></blockquote><div class="source" lang="de">Immanuel Kant</div></div></div>`
+function postDate(post) {
+  const date = post.dataset.kind.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/)
+  return date ? Number(date[1]) * 10000 + Number(date[2]) * 100 + Number(date[3]) : 0
+}
 const posts = Array.from(document.querySelectorAll('template[data-title]'))
+  .sort((first, second) => postDate(second) - postDate(first))
 const view = document.querySelector('main')
 function rows(items) {
   return items.map(post => `<a class="row" href="#${post.id}"><small>${post.dataset.kind}</small><strong>${post.dataset.title}</strong>→</a>`).join('')
