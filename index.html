@@ -194,6 +194,10 @@ body:has(.hero) header{--paper:#302a24;--accent:#ffe0ae;color:#fff7ea}
 .hero:before{z-index:1}
 .hero .motto{z-index:2}
 @media(max-width:800px){.hero{background-position:76% center}.hero .sky{object-position:76% center}}
+/* Both edges meet at the current theme's paper color. */
+.hero{padding-bottom:46px}
+.hero:after{content:"";position:absolute;inset:auto 0 -1px;height:40px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--paper) 94%)}
+body:has(.hero):before{mask-image:linear-gradient(to bottom,transparent 0 48px,#000 180px)}
 article img.concert{display:block;width:100%;height:auto;margin:2em auto}
 
 .shelfTitle{display:flex;align-items:baseline;justify-content:space-between;margin:clamp(36px,5vw,72px) 0 16px}
