@@ -45,8 +45,8 @@ article p,section p{font-size:19px;line-height:2.05;margin:1.55em 0}
 aside{border-left:2px solid var(--accent);padding-left:26px}
 aside p{margin:12px 0}
 input{width:100%;background:transparent;color:inherit;border:1px solid var(--rule);padding:16px;font-size:16px;margin:12px 0}
-.row{gap:18px;border-bottom:1px solid var(--rule);padding:24px 0}
-.row strong{flex:1;font-weight:500;font-size:21px}
+.row{display:grid;grid-template-columns:12.5rem minmax(0,1fr) auto;gap:18px;border-bottom:1px solid var(--rule);padding:24px 0}
+.row strong{font-weight:500;font-size:21px}
 footer i{font:italic 20px Georgia}
 @media(max-width:800px){
 header{height:62px}.logo{font-size:25px}nav{gap:clamp(10px,4vw,22px);font-size:14px}button{padding-left:10px}
@@ -86,6 +86,13 @@ figcaption{text-align:center;font:italic 18px Georgia;margin-top:14px;color:var(
 #options{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:132px;padding:6px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 10px 24px #0002}
 #options a{display:block;text-align:center;height:auto;padding:9px;border:0}
 #options a:hover,#options a:focus-visible,.filters .selected{background:var(--accent);color:var(--paper)}
+.row small{font-variant-numeric:tabular-nums}
+@media(max-width:560px){
+.row{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
+.row small{grid-column:1;grid-row:1}
+.row strong{grid-column:1;grid-row:2}
+.row-arrow{grid-column:2;grid-row:1 / span 2}
+}
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
 .filters a{padding:5px 16px;border:1px solid var(--rule)}
 @media(max-width:450px){nav{gap:10px}.logo{font-size:22px}#mode{padding-left:6px}header{margin-inline:-2vw}}
@@ -455,7 +462,7 @@ const posts = Array.from(document.querySelectorAll('template[data-title]'))
   .sort((first, second) => postDate(second) - postDate(first))
 const view = document.querySelector('main')
 function rows(items) {
-  return items.map(post => `<a class="row" href="#${post.id}"><small>${post.dataset.kind}</small><strong>${post.dataset.title}</strong>→</a>`).join('')
+  return items.map(post => `<a class="row" href="#${post.id}"><small>${post.dataset.kind}</small><strong>${post.dataset.title}</strong><span class="row-arrow" aria-hidden="true">→</span></a>`).join('')
 }
 function render(){
   const categories=Array.from(new Set(['文学','音乐','随笔',...posts.map(a=>a.dataset.category||'未分类')]))
