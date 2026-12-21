@@ -308,9 +308,9 @@ body.dark[data-palette="gao"] {
   --highlight:#f3f1ed; --portrait-position:52% 72%;
 }
 body.dark[data-palette="impressionism"] {
-  --paper:#192a28; --ink:#f3eee3; --accent:#f4c6c6;
-  --muted:#c6d5c9; --rule:#526b62; --veil-color:14,33,32;
-  --highlight:#ffe1db; --portrait-position:73% 42%;
+  --paper:#26372a; --ink:#f3eee3; --accent:#e5d1ac;
+  --muted:#c6d5c9; --rule:#526b62; --veil-color:38,55,42;
+  --highlight:#fff2d5; --portrait-position:65% 70%;
 }
 body[data-palette] .sky {opacity:1}
 body:not([data-palette="rembrandt"]):before {
@@ -369,7 +369,7 @@ body[data-palette="gao"] .hero .sky {object-position:center 76%}
 [data-palette="rembrandt"] {--swatch:linear-gradient(145deg,#f6e6ca 6%,#c4a784 42%,#6e5641 68%,#332921)}
 [data-palette="zao"] {--swatch:linear-gradient(145deg,#08546e,#087ca4 43%,#70a6b0 62%,#e7cd8e)}
 [data-palette="gao"] {--swatch:linear-gradient(155deg,#f4f3ee 9%,#bbbcb9 43%,#5b5c60 67%,#19191b)}
-[data-palette="impressionism"] {--swatch:linear-gradient(145deg,#deb1b2,#8882a2 32%,#608179 62%,#173935)}
+[data-palette="impressionism"] {--swatch:linear-gradient(145deg,#a4b9bf,#b5bd8c 32%,#6b8b69 62%,#26372a)}
 #mode {min-width:44px;justify-content:center;padding:0}
 .paint {
   display:block;box-sizing:border-box;background:var(--swatch);width:24px;height:24px;
@@ -468,6 +468,26 @@ body[data-palette="impressionism"] .hero .motto .source {color:#fffaf1}
 /* Only these two artist themes use an unsigned quotation. */
 body[data-palette="zao"] .hero .motto .source,
 body[data-palette="gao"] .hero .motto .source {display:none}
+
+body.dark[data-palette="impressionism"]:has(.hero) {--paper:#26372a}
+body[data-palette="impressionism"] .hero .sky {object-position:50% 92%;filter:none}
+body[data-palette="impressionism"] .hero {padding-bottom:52px}
+body[data-palette="impressionism"] .hero:after {height:46px}
+body[data-palette="impressionism"] .hero .motto {max-width:100%;text-align:left}
+body[data-palette="impressionism"] .hero .motto blockquote {
+  font:normal clamp(18px,1.83vw,28px)/1.65 Georgia,serif;
+  text-wrap:initial;
+}
+body[data-palette="impressionism"] .hero .motto blockquote span {display:block;white-space:nowrap}
+body[data-palette="impressionism"] .hero .motto blockquote span + span {margin-left:2.2em}
+body[data-palette="impressionism"] .hero .motto .source {margin-left:.65em;margin-top:14px;color:#fff2d5}
+body[data-palette="impressionism"] .hero .motto .source:before {display:none}
+@media(max-width:800px) {
+  body[data-palette="impressionism"] .hero .sky {height:78%;object-position:65% 70%}
+  body[data-palette="impressionism"] .hero .motto blockquote {font-size:clamp(12px,3.45vw,22px)}
+  body[data-palette="impressionism"] .hero .motto blockquote span + span {margin-left:1.15em}
+  body[data-palette="impressionism"] .hero .motto .source {font-size:16px;margin-left:.35em}
+}
 </style><!--Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai), with Reserved Font Name '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW'. [ADDITIONAL PERMISSION] The Reserved Font Names '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW' may continue to be used in Modified Versions recompiled from the Original Version, without modifications to the font source code; or in Modified Versions subsetted or converted to other formats (e.g., WOFF/WOFF2) solely for web font delivery, provided such Modified Versions are not made available as installable desktop fonts (e.g., on mainstream platforms like Google Fonts, or third-party non-commercial platforms recognized by the author @lxgw; other web font platforms please contact the author @lxgw for confirmation).
 Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
 
@@ -878,8 +898,8 @@ const palettes = [
   },
   {
     id: 'impressionism', name: '印象派', traditionalName: '印象派',
-    image: 'monet.jpg', title: 'Water Lilies (Agapanthus)', artist: 'Claude Monet',
-    source: 'https://www.clevelandart.org/art/1960.81'
+    image: 'pissarro-eragny.webp', title: "The Artist's Garden at Eragny", artist: 'Camille Pissarro',
+    source: 'https://www.nga.gov/artworks/52198-artists-garden-eragny'
   }
 ]
 let selected = palettes[0]
@@ -918,6 +938,10 @@ function applyPalette() {
       quote.lang = source.lang = 'fr'
       quote.textContent = 'Tout le monde est ficelé par une tradition, moi, je le suis par deux.'
       source.textContent = 'Zao Wou-Ki'
+    } else if (selected.id === 'impressionism') {
+      quote.lang = source.lang = 'en'
+      quote.innerHTML = '<span>Where are the songs of Spring? Ay, where are they?</span><span>Think not of them, thou hast thy music too, –</span>'
+      source.textContent = 'John Keats'
     } else {
       quote.lang = source.lang = 'de'
       quote.innerHTML = quote.dataset.original
