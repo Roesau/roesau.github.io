@@ -479,13 +479,13 @@ body[data-palette="impressionism"] .hero .motto blockquote {
   text-wrap:initial;
 }
 body[data-palette="impressionism"] .hero .motto blockquote span {display:block;white-space:nowrap}
-body[data-palette="impressionism"] .hero .motto blockquote span + span {margin-left:2.2em}
+body[data-palette="impressionism"] .hero .motto blockquote span + span {margin-left:3.1em}
 body[data-palette="impressionism"] .hero .motto .source {margin-left:.65em;margin-top:14px;color:#fff2d5}
 body[data-palette="impressionism"] .hero .motto .source:before {display:none}
 @media(max-width:800px) {
   body[data-palette="impressionism"] .hero .sky {height:78%;object-position:65% 70%}
   body[data-palette="impressionism"] .hero .motto blockquote {font-size:clamp(12px,3.45vw,22px)}
-  body[data-palette="impressionism"] .hero .motto blockquote span + span {margin-left:1.15em}
+  body[data-palette="impressionism"] .hero .motto blockquote span + span {margin-left:1.8em}
   body[data-palette="impressionism"] .hero .motto .source {font-size:16px;margin-left:.35em}
 }
 </style><!--Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai), with Reserved Font Name '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW'. [ADDITIONAL PERMISSION] The Reserved Font Names '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW' may continue to be used in Modified Versions recompiled from the Original Version, without modifications to the font source code; or in Modified Versions subsetted or converted to other formats (e.g., WOFF/WOFF2) solely for web font delivery, provided such Modified Versions are not made available as installable desktop fonts (e.g., on mainstream platforms like Google Fonts, or third-party non-commercial platforms recognized by the author @lxgw; other web font platforms please contact the author @lxgw for confirmation).
@@ -940,7 +940,7 @@ function applyPalette() {
       source.textContent = 'Zao Wou-Ki'
     } else if (selected.id === 'impressionism') {
       quote.lang = source.lang = 'en'
-      quote.innerHTML = '<span>Where are the songs of Spring? Ay, where are they?</span><span>Think not of them, thou hast thy music too, –</span>'
+      quote.innerHTML = '<span>Where are the songs of Spring? Ay, where are they?</span><span>Think not of them, thou hast thy music too.</span>'
       source.textContent = 'John Keats'
     } else {
       quote.lang = source.lang = 'de'
