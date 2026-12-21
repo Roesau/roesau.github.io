@@ -314,11 +314,11 @@ body.dark[data-palette="impressionism"] {
 }
 body[data-palette] .sky {opacity:1}
 body:not([data-palette="rembrandt"]):before {
-  background-image:var(--art);
+  background-image:var(--reading-art);
   filter:saturate(.75);
-  opacity:.09;
+  opacity:.14;
 }
-body:not([data-palette="rembrandt"]):has(.hero):before {opacity:.13}
+body:not([data-palette="rembrandt"]):has(.hero):before {opacity:.22}
 body:not([data-palette="rembrandt"]):has(.hero) header {
   --accent:var(--highlight);
   --paper:rgb(var(--veil-color));
@@ -888,17 +888,17 @@ const palettes = [
   },
   {
     id: 'zao', name: '赵无极', traditionalName: '趙無極',
-    image: 'zao-070688.jpg', title: '07.06.88', artist: 'Zao Wou-Ki',
+    image: 'zao-070688.jpg', background: 'zao-reading.webp', title: '07.06.88', artist: 'Zao Wou-Ki',
     source: 'https://www.christies.com/en/lot/lot-5959362'
   },
   {
     id: 'gao', name: '高行健', traditionalName: '高行健',
-    image: 'gao-river-mountain.webp', title: '寄情山水', artist: 'Gao Xingjian',
+    image: 'gao-river-mountain.webp', background: 'gao-reading.webp', title: '寄情山水', artist: 'Gao Xingjian',
     source: 'https://asiaartcenter.org/en/artists/100-gao-xingjian/works/11564-gao-xingjian-river-and-mountain/'
   },
   {
     id: 'impressionism', name: '印象派', traditionalName: '印象派',
-    image: 'pissarro-eragny.webp', title: "The Artist's Garden at Eragny", artist: 'Camille Pissarro',
+    image: 'pissarro-eragny.webp', background: 'impressionism-reading.webp', title: "The Artist's Garden at Eragny", artist: 'Camille Pissarro',
     source: 'https://www.nga.gov/artworks/52198-artists-garden-eragny'
   }
 ]
@@ -919,7 +919,7 @@ function paletteName(palette) {
 
 function applyPalette() {
   document.body.dataset.palette = selected.id
-  document.body.style.setProperty('--art', 'url("' + selected.image + '")')
+  document.body.style.setProperty('--reading-art', 'url("' + (selected.background || 'art108875.webp') + '")')
   const sky = view.querySelector('.hero .sky')
   if (sky) {
     sky.src = selected.image
