@@ -911,6 +911,10 @@ function applyPalette() {
       quote.lang = source.lang = 'zh-Hant'
       quote.innerHTML = '這漫長的獨白中，你是我講述的對象，<br>一個傾聽我的我自己，<br>你不過是我的影子。'
       source.textContent = '高行健《靈山》'
+    } else if (selected.id === 'zao') {
+      quote.lang = source.lang = 'fr'
+      quote.textContent = 'Tout le monde est ficelé par une tradition, moi, je le suis par deux.'
+      source.textContent = 'Zao Wou-Ki'
     } else {
       quote.lang = source.lang = 'de'
       quote.innerHTML = quote.dataset.original
