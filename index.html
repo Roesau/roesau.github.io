@@ -1095,7 +1095,7 @@ shadeBar()
   const greeting = document.querySelector('#christmasGreeting')
   const date = new Date()
   if (date.getMonth() !== 11 || date.getDate() < 24 || date.getDate() > 26) return
-  const key = 'roseauChristmas-' + date.getFullYear()
+  const key = 'roseauChristmasNativity-' + date.getFullYear()
   try {
     if (sessionStorage.getItem(key)) return
     sessionStorage.setItem(key, 'seen')
