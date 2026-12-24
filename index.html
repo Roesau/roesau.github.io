@@ -520,18 +520,8 @@ body[data-palette="impressionism"] .hero .motto .source:before {display:none}
  .christmas-close:hover,.christmas-close:focus-visible {color:#fff4d5;background:#f8e8c61a}
  .christmas-ornament {display:flex;justify-content:center;align-items:center;gap:23px;margin:0 auto 17px}
  .christmas-snow {font:18px/1 Georgia,serif;color:#d9ad77}
- .christmas-tree {position:relative;width:63px;height:70px}
- .christmas-star {position:absolute;top:-9px;left:0;right:0;color:#e7be7b;font:20px/1 Georgia,serif;z-index:2}
- .christmas-bough {
-   position:absolute;left:50%;transform:translateX(-50%);width:var(--w);height:var(--h);
-   top:var(--top);clip-path:polygon(50% 0,100% 100%,0 100%);
-   background:linear-gradient(90deg,#29483c,#47664b 52%,#233f34);
- }
- .christmas-bough:nth-of-type(2) {--w:29px;--h:27px;--top:10px;z-index:3}
- .christmas-bough:nth-of-type(3) {--w:44px;--h:32px;--top:20px;z-index:2}
- .christmas-bough:nth-of-type(4) {--w:59px;--h:36px;--top:30px;z-index:1}
- .christmas-trunk {position:absolute;top:61px;left:28px;width:7px;height:9px;background:#bc8b5b}
- .christmas-bauble {position:absolute;width:4px;height:4px;border-radius:50%;background:#e1b16c;z-index:4}
+ .christmas-engraving {display:block;line-height:0;width:min(204px,72%);margin:auto;box-shadow:0 3px 14px #3c101b66}
+ .christmas-engraving img {display:block;width:100%;height:auto;border:1px solid #d2a66e}
  .christmas-rug h2 {font:italic 36px/1.15 Georgia,serif;letter-spacing:-.04em;margin:0 0 10px;color:#fff1d2}
  .christmas-rug p {font:normal 16px/1.6 "STSong","Songti SC",SimSun,serif;letter-spacing:.22em;margin:0;color:#f2d5ae}
  .christmas-divider {display:flex;justify-content:center;align-items:center;gap:8px;font:12px/1 Georgia,serif;color:#dea971;margin:17px auto 0}
@@ -649,17 +639,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="christmas-rug">
     <div class="christmas-rug-frame" aria-hidden="true"></div>
     <button class="christmas-close" type="button" aria-label="关闭圣诞祝福" autofocus>×</button>
-    <div class="christmas-ornament" aria-hidden="true">
-      <span class="christmas-snow">❄</span>
-      <div class="christmas-tree">
-        <span class="christmas-star">✦</span>
-        <span class="christmas-bough"></span><span class="christmas-bough"></span><span class="christmas-bough"></span>
-        <span class="christmas-trunk"></span>
-        <span class="christmas-bauble" style="top:27px;left:30px"></span>
-        <span class="christmas-bauble" style="top:44px;left:20px"></span>
-        <span class="christmas-bauble" style="top:51px;left:40px"></span>
-      </div>
-      <span class="christmas-snow">❄</span>
+    <div class="christmas-ornament">
+      <span class="christmas-snow" aria-hidden="true">❄</span>
+      <a class="christmas-engraving" href="https://www.metmuseum.org/art/collection/search/373069" target="_blank" rel="noopener" title="Rembrandt · The Adoration of the Shepherds, with the lamp">
+        <img data-src="christmas-nativity.webp" width="640" height="522" alt="伦勃朗：牧羊人来拜，约1654年">
+      </a>
+      <span class="christmas-snow" aria-hidden="true">❄</span>
     </div>
     <h2 id="christmasTitle" lang="en">Merry Christmas</h2>
     <p lang="zh-Hant">聖誕快樂</p>
@@ -1119,6 +1104,8 @@ shadeBar()
   greeting.addEventListener('click', event => {
     if (event.target === greeting) greeting.close()
   })
+  const artwork = greeting.querySelector('.christmas-engraving img')
+  artwork.src = artwork.dataset.src
   greeting.showModal()
 })()
 </script>
