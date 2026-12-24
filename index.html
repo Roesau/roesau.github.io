@@ -515,15 +515,18 @@ body[data-palette="impressionism"] .hero .motto .source:before {display:none}
  .christmas-close {
    position:absolute;z-index:1;right:13px;top:10px;width:32px;height:32px;
    border:0;padding:0;font:25px/1 Georgia,serif;color:#f8e8c6;
-   border-radius:50%;background:transparent;cursor:pointer;
+   background:transparent;cursor:pointer;
  }
- .christmas-close:hover,.christmas-close:focus-visible {color:#fff4d5;background:#f8e8c61a}
+ .christmas-close:hover {color:#fff4d5}
+ .christmas-close:focus-visible {outline:1px solid #d2a66e;outline-offset:2px}
+ #christmasTitle:focus {outline:none}
  .christmas-ornament {display:flex;justify-content:center;align-items:center;gap:23px;margin:0 auto 17px}
  .christmas-snow {font:18px/1 Georgia,serif;color:#d9ad77}
  .christmas-engraving {display:block;line-height:0;width:min(204px,72%);margin:auto;box-shadow:0 3px 14px #3c101b66}
  .christmas-engraving img {display:block;width:100%;height:auto;border:1px solid #d2a66e}
  .christmas-rug h2 {font:italic 36px/1.15 Georgia,serif;letter-spacing:-.04em;margin:0 0 10px;color:#fff1d2}
  .christmas-rug p {font:normal 16px/1.6 "STSong","Songti SC",SimSun,serif;letter-spacing:.22em;margin:0;color:#f2d5ae}
+ .christmas-rug .christmas-blessing {font:italic 15px/1.55 Georgia,serif;letter-spacing:0;color:#f8e8c6;margin:13px 0 0}
  .christmas-divider {display:flex;justify-content:center;align-items:center;gap:8px;font:12px/1 Georgia,serif;color:#dea971;margin:17px auto 0}
  .christmas-divider::before,.christmas-divider::after {content:"";width:40px;border-top:1px solid #d5a57288}
  @media(prefers-reduced-motion:no-preference) {
@@ -638,7 +641,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <dialog id="christmasGreeting" aria-labelledby="christmasTitle">
   <div class="christmas-rug">
     <div class="christmas-rug-frame" aria-hidden="true"></div>
-    <button class="christmas-close" type="button" aria-label="关闭圣诞祝福" autofocus>×</button>
+    <button class="christmas-close" type="button" aria-label="关闭圣诞祝福">×</button>
     <div class="christmas-ornament">
       <span class="christmas-snow" aria-hidden="true">❄</span>
       <a class="christmas-engraving" href="https://www.metmuseum.org/art/collection/search/373069" target="_blank" rel="noopener" title="Rembrandt · The Adoration of the Shepherds, with the lamp">
@@ -646,8 +649,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </a>
       <span class="christmas-snow" aria-hidden="true">❄</span>
     </div>
-    <h2 id="christmasTitle" lang="en">Merry Christmas</h2>
+    <h2 id="christmasTitle" lang="en" tabindex="-1" autofocus>Merry Christmas</h2>
     <p lang="zh-Hant">聖誕快樂</p>
+    <p class="christmas-blessing" lang="en">May the peace of Christ be with you.</p>
     <div class="christmas-divider" aria-hidden="true">✧</div>
   </div>
 </dialog>
@@ -1095,7 +1099,7 @@ shadeBar()
   const greeting = document.querySelector('#christmasGreeting')
   const date = new Date()
   if (date.getMonth() !== 11 || date.getDate() < 24 || date.getDate() > 26) return
-  const key = 'roseauChristmasNativity-' + date.getFullYear()
+  const key = 'roseauChristmasBlessing-' + date.getFullYear()
   try {
     if (sessionStorage.getItem(key)) return
     sessionStorage.setItem(key, 'seen')
