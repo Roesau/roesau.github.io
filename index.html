@@ -804,6 +804,7 @@ function postDate(post) {
 const posts = Array.from(document.querySelectorAll('template[data-title]'))
   .sort((first, second) => postDate(second) - postDate(first))
 const view = document.querySelector('main')
+const emptyCategory = name => name === '翻译' ? '写期末论文中，此处暂缺' : '暂无文章。'
 function rows(items) {
   return items.map(post => `<a class="row" href="#${post.id}"><small>${post.dataset.kind}</small><strong>${post.dataset.title}</strong><span class="row-arrow" aria-hidden="true">→</span></a>`).join('')
 }
@@ -837,7 +838,7 @@ function render(){
     }
     const selected=[...groups.keys()].find(name=>encodeURIComponent(name)===key)
     const filters=[...groups].map(([name,items])=>`<a class="${selected===name?'selected':''}" href="#${type}/${encodeURIComponent(name)}">${name} · ${items.length}</a>`).join('')
-    view.innerHTML=`<section><h1>${type==='categories'?'文章分类':'文章标签'}</h1><div class="filters"><a class="${selected?'':'selected'}" href="#${type}">全部</a>${filters}</div>${rows(groups.get(selected)||posts)||'暂无文章。'}</section>`
+    view.innerHTML=`<section><h1>${type==='categories'?'文章分类':'文章标签'}</h1><div class="filters"><a class="${selected?'':'selected'}" href="#${type}">全部</a>${filters}</div>${rows(groups.get(selected)||posts)||'<p>'+emptyCategory(selected)+'</p>'}</section>`
   }else if(page==='posts'){
     view.innerHTML = '<section><h1>文章归档</h1><input type="search" aria-label="搜索文章" placeholder="搜索标题或正文"><div aria-live="polite"></div></section>'
     const search = view.querySelector('input')
@@ -855,7 +856,7 @@ function render(){
     view.innerHTML=hero+categories.map(name=>{
       const items=posts.filter(a=>!a.hasAttribute('data-hide-home') && (a.dataset.category||'未分类')===name)
       const head=`<div class="shelfTitle"><h2>${name}</h2><a href="#categories/${encodeURIComponent(name)}">查看全部 ›</a></div>`
-      if(!items.length)return head+'<small>暂无文章。</small>'
+      if(!items.length)return head+`<small>${emptyCategory(name)}</small>`
       const cards=items.map(a=>`<a href="#${a.id}"><div class="frame">${a.content.querySelector('img')?.outerHTML||portrait}</div><h3>${a.dataset.title}</h3><small>${a.dataset.kind.split(' · ').pop()}</small></a>`).join('')
       return head+`<div class="shelf"><div class="rail" tabindex="0" aria-label="${name}">${cards}</div><button hidden aria-label="上一篇">←</button><button hidden aria-label="下一篇">→</button></div>`
     }).join('')
@@ -886,6 +887,8 @@ const dictionary={"风从湖心吹过来": "風從湖心吹過來", "在空间�
 Object.assign(dictionary,{文学:'文學',音乐:'音樂',随笔:'隨筆',翻译:'翻譯'})
 Object.assign(dictionary,{"钢琴家和被修正的记忆": "鋼琴家和被修正的記憶", "音乐": "音樂", "前几天听了": "前幾天聽了", "在实验剧场的音乐会": "在實驗劇場的音樂會", "音乐家也很流畅地进行完过程": "音樂家也很流暢地進行完過程", "两次谢幕": "兩次謝幕", "大家起身离开": "大家起身離開", "没有一丝多余的环节": "沒有一絲多余的環節", "这样反倒符合我想象中欧洲小教堂式的音乐会": "這樣反倒符合我想象中歐洲小教堂式的音樂會", "站在舞台上的三角钢琴旁": "站在舞臺上的三角鋼琴旁", "钟情于抒情性音乐的我": "鐘情于抒情性音樂的我", "对当晚的音画练习曲实在不感兴趣": "對當晚的音畫練習曲實在不感興趣", "听完只觉庞大和繁复": "聽完只覺龐大和繁復", "于是结束后我很快就将这场音乐会抛之脑后了": "于是結束後我很快就將這場音樂會拋之腦後了", "只留下一个": "只留下一個", "很不错的印象": "很不錯的印象", "因为听众稀少": "因為聽眾稀少", "网上几乎没有任何乐评和": "網上幾乎沒有任何樂評和", "我对这次音乐会的印象就没有再加延伸": "我對這次音樂會的印象就沒有再加延伸", "依然觉得": "依然覺得", "弹得很好": "彈得很好", "为什么其它时候会有延伸呢": "為什么其它時候會有延伸呢", "社媒如此发达的今天": "社媒如此發達的今天", "一次演出往往会催生无数的个人体验的反馈": "一次演出往往會催生無數的個人體驗的反饋", "并广为流传": "并廣為流傳", "但这些乐评也在某种程度上修正我的记忆": "但這些樂評也在某種程度上修正我的記憶", "比方说": "比方說", "我曾听过谭盾指挥贝多芬第九交响曲": "我曾聽過譚盾指揮貝多芬第九交響曲", "散场时": "散場時", "几乎所有的人都对谭盾松散的指挥与混乱的处理不敢苟同": "幾乎所有的人都對譚盾松散的指揮與混亂的處理不敢茍同", "事实上我对谭盾并没有很关注": "事實上我對譚盾并沒有很關注", "尽管也注意到不少的失误和离奇的速度变化": "盡管也注意到不少的失誤和離奇的速度變化", "但当时我只关心欢乐颂的合唱": "但當時我只關心歡樂頌的合唱", "音乐会结束后": "音樂會結束後", "我接收了众多乐评": "我接收了眾多樂評", "心里对欢乐颂的振奋反而被对谭盾的抵触所替代": "心裡對歡樂頌的振奮反而被對譚盾的抵觸所替代", "我个人的私记忆在某种程度上被公众意见延伸": "我個人的私記憶在某種程度上被公眾意見延伸", "如何解释这种现象在很长一段时间令我好奇": "如何解釋這種現象在很長一段時間令我好奇", "想到记忆的不可靠性": "想到記憶的不可靠性", "像无数的乐评": "像無數的樂評", "这来自外部的叙事往往密度过高": "這來自外部的敘事往往密度過高", "也就更容易侵入我的个人叙事": "也就更容易侵入我的個人敘事", "或许也能从身份认同来解释": "或許也能從身份認同來解釋", "乐迷圈的意见领袖往往占据乐评霸权的地位": "樂迷圈的意見領袖往往占據樂評霸權的地位", "于是在内心附和他们的意见": "于是在內心附和他們的意見", "会使自己表演得更像懂音乐一点": "會使自己表演得更像懂音樂一點", "这里是不是圆号没吹准": "這裡是不是圓號沒吹準", "不过好在我没有热衷于这种皈依者狂热": "不過好在我沒有熱衷于這種皈依者狂熱", "连分享也往往没有兴趣": "連分享也往往沒有興趣", "更不用说自我叙事的表演了": "更不用說自我敘事的表演了", "写到这里": "寫到這裡", "渐渐感受到": "漸漸感受到", "个体的记忆会依赖于社会的框架": "個體的記憶會依賴于社會的框架", "而公众平台又同时参与个人记忆的生产与延伸": "而公眾平臺又同時參與個人記憶的生產與延伸", "个人对美和艺术的感受是完全发乎内心呢": "個人對美和藝術的感受是完全發乎內心呢", "还是只是对公共叙事的附和": "還是只是對公共敘事的附和", "返场": "返場", "后": "後", "左右的邻座轮着问我返场的曲目": "左右的鄰座輪著問我返場的曲目", "她们也认出了彼此": "她們也認出了彼此", "而我也记得左边的奶奶": "而我也記得左邊的奶奶", "因为去年我们也坐在这里听": "因為去年我們也坐在這裡聽", "的贝小奏": "的貝小奏", "像这样的小事": "像這樣的小事", "反而因为独特而不被外来的叙事侵扰": "反而因為獨特而不被外來的敘事侵擾", "是我私密的记忆": "是我私密的記憶", "这次的音乐会也应如是": "這次的音樂會也應如是", "夜色中亮着灯的高楼": "夜色中亮著燈的高樓"})
 dictionary['暂无文章']='暫無文章'
+dictionary['写期末论文中']='寫期末論文中'
+dictionary['此处暂缺']='此處暫缺'
 dictionary['最后我们鼓掌']='最後我們鼓掌'
 dictionary['内容未解锁']='內容未解鎖'
 dictionary['因为我去写期末论文了']='因為我去寫期末論文了'
