@@ -498,7 +498,7 @@ body[data-palette="impressionism"] .hero .motto .source:before {display:none}
  /* A small seasonal greeting in the style of a woven Christmas rug. */
  #christmasGreeting {
    border:0;background:transparent;padding:11px 0;color:#f8e8c6;
-   width:min(364px,calc(100vw - 48px));overflow:visible;max-height:calc(100svh - 32px);
+   width:min(440px,calc(100vw - 32px));overflow:auto;max-height:calc(100svh - 24px);
    color-scheme:dark;
  }
  #christmasGreeting::backdrop {background:rgba(19,15,12,.38)}
@@ -529,11 +529,23 @@ body[data-palette="impressionism"] .hero .motto .source:before {display:none}
  #christmasTitle:focus {outline:none}
  .christmas-ornament {display:flex;justify-content:center;align-items:center;gap:23px;margin:0 auto 17px}
  .christmas-snow {font:18px/1 Georgia,serif;color:#d9ad77}
- .christmas-engraving {display:block;line-height:0;width:min(204px,72%);margin:auto;box-shadow:0 3px 14px #3c101b66}
+ .christmas-engraving {display:block;line-height:0;width:min(230px,72%);margin:auto;box-shadow:0 3px 14px #3c101b66}
  .christmas-engraving img {display:block;width:100%;height:auto;border:1px solid #d2a66e}
  .christmas-rug h2 {font:italic 36px/1.15 Georgia,serif;letter-spacing:-.04em;margin:0 0 10px;color:#fff1d2}
  .christmas-rug p {font:normal 16px/1.6 "STSong","Songti SC",SimSun,serif;letter-spacing:.22em;margin:0;color:#f2d5ae}
- .christmas-rug .christmas-blessing {font:italic 15px/1.55 Georgia,serif;letter-spacing:0;color:#f8e8c6;margin:13px 0 0}
+ .christmas-rug .christmas-blessing {font:italic 16px/1.55 Georgia,serif;letter-spacing:0;color:#f8e8c6;margin:16px auto 0;max-width:360px;text-wrap:balance}
+ .christmas-blessing span {display:block;text-align:right;margin-top:10px;color:#f2d5ae}
+ @media(max-width:380px) {
+   .christmas-rug h2 {font-size:clamp(28px,9vw,34px)}
+   .christmas-ornament {gap:10px}
+ }
+ @media(max-height:600px) {
+   .christmas-rug {padding-block:24px}
+   .christmas-engraving {width:min(165px,65%)}
+   .christmas-ornament,.christmas-rug h2 {margin-bottom:6px}
+   .christmas-rug .christmas-blessing {font-size:15px;line-height:1.4;margin-top:8px}
+   .christmas-divider {margin-top:8px}
+ }
  .christmas-divider {display:flex;justify-content:center;align-items:center;gap:8px;font:12px/1 Georgia,serif;color:#dea971;margin:17px auto 0}
  .christmas-divider::before,.christmas-divider::after {content:"";width:40px;border-top:1px solid #d5a57288}
  @media(prefers-reduced-motion:no-preference) {
@@ -658,7 +670,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
     <h2 id="christmasTitle" lang="en" tabindex="-1" autofocus>Merry Christmas</h2>
     <p lang="zh-Hant">聖誕快樂</p>
-    <p class="christmas-blessing" lang="en">May the peace of Christ be with you.</p>
+    <p class="christmas-blessing" lang="en">This plain card to bring to you, from my heart here, warmest greetings warmest wishes for Xmas and for all the days of 2027.<span>Ever your affectionate friend M</span></p>
     <div class="christmas-divider" aria-hidden="true">✧</div>
   </div>
 </dialog>
@@ -896,7 +908,7 @@ function render(){
       <h1>关于 Roseau</h1>
       <p lang="zh">一年前的现在，我们在吃饭时她说，为什么当代的小说都在写以前的事呢，好像很少有作品描写我们现在切身的生活。</p>
       <p lang="zh">我也百思不得其解，于是我在网上找到许子东在香港书展上关于莫言的讲座，讲到当代文学的乡土性。这讲座的文字档是载录在一个私人博客上，顺着这篇记录，我读完了这位博主在美进修的个人经历，那是什么一种力量，安宁，沉稳，细水长流的叙述后静静流淌着万水千山。</p>
-      <p lang="zh">于是我想，如果我也能,,,,,,</p>
+      <p lang="zh">于是我想，如果我也能……</p>
       <div class="about-turn"><a class="back" href="#about">← 上一页</a><small>2 / 2</small></div>
     </section>`
   }else if(page==='about'){
@@ -1192,7 +1204,7 @@ shadeBar()
   const greeting = document.querySelector('#christmasGreeting')
   const date = new Date()
   if (date.getMonth() !== 11 || date.getDate() < 24 || date.getDate() > 26) return
-  const key = 'roseauChristmasRug-' + date.getFullYear()
+  const key = 'roseauChristmasCard-' + date.getFullYear()
   try {
     if (sessionStorage.getItem(key)) return
     sessionStorage.setItem(key, 'seen')
